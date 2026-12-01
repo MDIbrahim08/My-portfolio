@@ -156,6 +156,41 @@ export default function Portfolio() {
       github: "https://github.com/MDIbrahim08/MovieBuddy",
       image: "/projects/project-moviebuddy.jpg",
     },
+    {
+      id: "05",
+      title: "Visara — Multimodal Visual RAG Engine",
+      category: "Multimodal Deep Learning",
+      badge: "CLIP + Nemotron 3.5 VL",
+      problem:
+        "Traditional text-only OCR RAG pipelines lose spatial topology, arrow directions, and visual context on engineering schematics, circuit diagrams, and illustrated manuals.",
+      approach:
+        "Replaced OCR chunking with an end-to-end Multimodal Visual RAG pipeline encoding PDF pages at 150 DPI into 512-D CLIP (ViT-B/32) vectors indexed in ChromaDB and reasoned over by Nvidia Nemotron 3.5 VL with Gemma-4 failover.",
+      whatIBuilt:
+        "Built a 3-stage hybrid MMR retriever with strict page enforcement, visual landmark filmstrip, cross-page comparator, asyncio concurrency guard, and Fernet-encrypted secret management.",
+      outcome:
+        "Delivers grounded diagram and schematic reasoning with clickable page-level visual citations and zero OCR loss.",
+      techStack: ["Python", "CLIP ViT-B/32", "ChromaDB", "Nemotron 3.5 VL", "FastAPI"],
+      github: "https://github.com/MDIbrahim08/VISARA-AI",
+      image: "/projects/project-visara.jpg",
+    },
+    {
+      id: "06",
+      title: "Toto (TrustOS) — On-Device AI Cyber Guardian",
+      category: "AI Security & Enclave Kernel",
+      badge: "CaMeL Dual-Agent IFC",
+      problem:
+        "Smartphone users face psychological panic scams, fraudulent upi://pay links, OTP harvesting, and indirect prompt injection without wanting invasive bank or cloud email permissions.",
+      approach:
+        "Implemented the CaMeL Dual-Agent Security Kernel with Dorothy Denning's Information Flow Control (IFC) lattice and a hardware Secure Enclave simulation.",
+      whatIBuilt:
+        "Engineered strict Q-LLM / P-LLM agent isolation, SHA-256 HMAC tamper-evident audit chains, AES-256-GCM encrypted vaulting, 10s cognitive cool-down, and a unified FastAPI + Kotlin Android gateway.",
+      outcome:
+        "Protects users passively against real-time social engineering and prompt injection with zero bank or email API access.",
+      techStack: ["Python", "FastAPI", "CaMeL IFC", "AES-256-GCM", "Kotlin"],
+      link: "https://toto-trustos.netlify.app",
+      github: "https://github.com/MDIbrahim08/toto",
+      image: "/projects/project-toto.jpg",
+    },
   ];
 
   const skillGroups = [
