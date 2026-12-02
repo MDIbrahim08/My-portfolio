@@ -170,6 +170,7 @@ export default function Portfolio() {
       outcome:
         "Delivers grounded diagram and schematic reasoning with clickable page-level visual citations and zero OCR loss.",
       techStack: ["Python", "CLIP ViT-B/32", "ChromaDB", "Nemotron 3.5 VL", "FastAPI"],
+      link: "https://visara-ai.netlify.app/",
       github: "https://github.com/MDIbrahim08/VISARA-AI",
       image: "/projects/project-visara.jpg",
     },
@@ -187,7 +188,7 @@ export default function Portfolio() {
       outcome:
         "Protects users passively against real-time social engineering and prompt injection with zero bank or email API access.",
       techStack: ["Python", "FastAPI", "CaMeL IFC", "AES-256-GCM", "Kotlin"],
-      link: "https://toto-trustos.netlify.app",
+      link: "https://meet-toto.netlify.app/",
       github: "https://github.com/MDIbrahim08/toto",
       image: "/projects/project-toto.jpg",
     },
