@@ -763,7 +763,7 @@ export default function Portfolio() {
                 LET'S CONNECT.
               </h2>
               <p className="max-w-md mx-auto text-xs sm:text-sm text-white/50 font-light leading-relaxed">
-                Open to AI Product Engineering, Multi-Agent research, and SOC / Threat Intelligence roles.
+                Passionate about engineering AI-powered cybersecurity tools and autonomous threat-defense systems. Open to AI Product Engineering and AI-in-Cybersecurity roles.
               </p>
             </motion.div>
 
