@@ -15,6 +15,7 @@ import { LiquidMetalButton } from "../components/ui/liquid-metal-button";
 import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { FrostedFolderLookbook, FolderSheet } from "@/components/ui/frosted-folder-lookbook";
 import { playChime, playThunk, playTick } from "@/lib/sfx";
 
 /* ─────────────────────────────────────────
@@ -575,6 +576,51 @@ export default function Portfolio() {
                 Production AI, multi-agent systems, and cyber-defense tools built end-to-end.
               </p>
             </motion.div>
+
+            <div className="mb-14 rounded-2xl overflow-hidden border border-white/10">
+              <FrostedFolderLookbook
+                title="Case Files"
+                subtitle="AI & Cyber-Defense"
+                line="Bengaluru · 2026"
+                footer="Click to open"
+                wordmark="Ibrahim"
+                openLabel="Open project folder"
+                closeLabel="Close project folder"
+                tint="#9ca3af"
+                background="transparent"
+                height="620px"
+                sheets={[
+                  {
+                    image: "/projects/project-toto.jpg",
+                    code: "Case 01",
+                    title: "Toto (TrustOS)",
+                    detail: "On-Device AI Cyber Guardian",
+                    href: "https://meet-toto.netlify.app/",
+                  },
+                  {
+                    image: "/projects/project-visara.jpg",
+                    code: "Case 02",
+                    title: "Visara AI",
+                    detail: "Multimodal Visual RAG",
+                    href: "https://visara-ai.netlify.app/",
+                  },
+                  {
+                    image: "/projects/project-cyzen.jpg",
+                    code: "Case 03",
+                    title: "CYZEN AI",
+                    detail: "98.31% ML Threat Platform",
+                    href: "https://cyzenai.netlify.app",
+                  },
+                  {
+                    image: "/projects/project-pulseblr.jpg",
+                    code: "Case 04",
+                    title: "PulseBLR",
+                    detail: "5-Agent Route Strategy",
+                    href: "https://pulseblr.netlify.app",
+                  },
+                ]}
+              />
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {projects.map((proj) => (
