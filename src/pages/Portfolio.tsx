@@ -14,6 +14,7 @@ import FlipGallery, { FlipImageItem } from "../components/ui/flip-gallery";
 import { LiquidMetalButton } from "../components/ui/liquid-metal-button";
 import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { playChime, playThunk, playTick } from "@/lib/sfx";
 
 /* ─────────────────────────────────────────
@@ -124,22 +125,6 @@ export default function Portfolio() {
     },
     {
       id: "03",
-      title: "Security Header & Web Posture Inspector",
-      category: "Web Security & Posture Hardening",
-      badge: "OWASP Baseline Scanner",
-      problem:
-        "Web applications frequently deploy with misconfigured HTTP security headers, leaving endpoints vulnerable.",
-      approach:
-        "Constructed an automated security header scanner evaluating HTTP response headers against OWASP baselines.",
-      whatIBuilt:
-        "Designed security header scoring logic, CSP parsing, HSTS validation, and automated remediation report generation.",
-      outcome:
-        "Empowers security teams to rapidly identify web posture weaknesses and enforce enterprise browser security controls.",
-      techStack: ["Python", "Web Security", "OWASP", "REST API", "React"],
-      image: "/projects/project-security-header.jpg",
-    },
-    {
-      id: "04",
       title: "MovieBuddy — Intelligent AI Recommendation Engine",
       category: "Machine Learning & Data Science",
       badge: "Personalized Content Indexing",
@@ -157,7 +142,7 @@ export default function Portfolio() {
       image: "/projects/project-moviebuddy.jpg",
     },
     {
-      id: "05",
+      id: "04",
       title: "Visara — Multimodal Visual RAG Engine",
       category: "Multimodal Deep Learning",
       badge: "CLIP + Nemotron 3.5 VL",
@@ -175,7 +160,7 @@ export default function Portfolio() {
       image: "/projects/project-visara.jpg",
     },
     {
-      id: "06",
+      id: "05",
       title: "Toto (TrustOS) — On-Device AI Cyber Guardian",
       category: "AI Security & Enclave Kernel",
       badge: "CaMeL Dual-Agent IFC",
@@ -574,49 +559,101 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* ═══ PROJECTS SECTION ═════════════════════════════════ */}
-        <section ref={projectsSectionRef} id="projects" className="relative border-t border-white/5 bg-black" style={{ minHeight: "220vh" }}>
-          
-          {/* Sticky 3D Showcase Viewport */}
-          <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-between py-24 px-6 md:px-12 z-20">
-            
-            {/* Header */}
-            <div className="max-w-[1200px] w-full mx-auto flex justify-between items-end">
+        {/* ═══ PROJECTS SECTION (All-Visible Glass Cards Grid) ═══ */}
+        <section id="projects" className="py-24 px-6 md:px-12 border-t border-white/5 relative">
+          <div className="max-w-[1200px] mx-auto">
+            <motion.div {...fadeUp} className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <span className="text-[10px] tracking-[0.18em] font-mono font-bold text-white/60 uppercase mb-2 block">
-                  3D Interactive Showcase
+                  SELECTED WORK
                 </span>
-                <h2 className="font-display text-3xl sm:text-5xl font-black text-white">
+                <h2 className="font-display text-4xl sm:text-5xl font-black text-white">
                   PROJECTS HUB.
                 </h2>
               </div>
-              <span className="text-[9px] font-mono tracking-widest text-white/40 hidden sm:block uppercase">
-                [ Scroll to rotate track / Hover cards to scale ]
-              </span>
-            </div>
+              <p className="text-xs font-mono text-white/50 max-w-sm">
+                Production AI, multi-agent systems, and cyber-defense tools built end-to-end.
+              </p>
+            </motion.div>
 
-            {/* 3D Collection Surfer Track */}
-            <div className="flex-1 w-full h-full relative flex items-center justify-center min-h-[65vh]">
-              <CollectionSurfer
-                items={projects.map((p, idx) => ({
-                  id: idx + 1,
-                  image: p.image,
-                  title: p.title,
-                  link: p.link || p.github
-                }))}
-                variant="magnetic"
-                sectionRef={projectsSectionRef}
-              />
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((proj) => (
+                <motion.article
+                  key={proj.id}
+                  {...fadeUp}
+                  className="glass-project-card group rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl overflow-hidden flex flex-col transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-white/25 shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-black/20">
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-black/65 text-white backdrop-blur-md border border-white/15 tabular-nums">
+                        {proj.id}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-white/90 text-black backdrop-blur-md">
+                        {proj.badge}
+                      </span>
+                    </div>
+                  </div>
 
-            {/* Footer indicator */}
-            <div className="max-w-[1200px] w-full mx-auto border-t border-white/10 pt-4 flex justify-between items-center text-[10px] text-white/45">
-              <span>Mohammed Ibrahim · AI & Security</span>
-              <span className="font-mono uppercase tracking-[0.18em] text-white/45">scroll down to continue ↓</span>
-            </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div className="space-y-2">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/55 block">
+                        {proj.category}
+                      </span>
+                      <h3 className="font-display text-lg font-bold text-white leading-snug">
+                        {proj.title}
+                      </h3>
+                      <p className="text-xs text-white/65 leading-relaxed line-clamp-3">
+                        {proj.approach}
+                      </p>
+                    </div>
 
+                    <div className="space-y-3 pt-2 border-t border-white/10">
+                      <div className="flex flex-wrap gap-1.5">
+                        {proj.techStack.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/5 border border-white/10 text-white/75"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex items-center gap-3 pt-1">
+                        {proj.link && (
+                          <a
+                            href={proj.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => playTick()}
+                            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded"
+                          >
+                            Live Demo <ExternalLink size={12} />
+                          </a>
+                        )}
+                        {proj.github && (
+                          <a
+                            href={proj.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => playTick()}
+                            className="inline-flex items-center gap-1.5 text-xs font-mono text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded"
+                          >
+                            GitHub <Github size={12} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </div>
-
         </section>
 
         {/* ═══ SKILLS SECTION (GSAP Interactive SVG Morphing Showcase) ═══ */}

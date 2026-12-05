@@ -164,3 +164,52 @@ body, #root {
     scroll-behavior: smooth;
   }
 }
+
+/* ── Light Mode (Frosted Glass Cards) ── */
+html.light body,
+html.light .bg-\[\#07080a\] {
+  background-color: #f4f5f7 !important;
+  color: #0f172a !important;
+}
+
+html.light nav {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .clay-glass-pill,
+html.light .glass-project-card {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+
+html.light .text-white,
+html.light .text-white\/90,
+html.light .text-white\/80 {
+  color: #0f172a !important;
+}
+
+html.light .text-white\/75,
+html.light .text-white\/70,
+html.light .text-white\/65,
+html.light .text-white\/60,
+html.light .text-white\/55,
+html.light .text-white\/50,
+html.light .text-white\/45 {
+  color: #475569 !important;
+}
+
+html.light .border-white\/5,
+html.light .border-white\/10,
+html.light .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html.light .bg-white\/5,
+html.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
