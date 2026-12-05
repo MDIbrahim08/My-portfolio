@@ -357,7 +357,25 @@ export default function Portfolio() {
 
   return (
     <div className="relative min-h-screen text-white font-body bg-[#07080a] selection:bg-white selection:text-black">
-      <div className="noise-overlay" />
+            <div className="noise-overlay" />
+
+      {/* Aesthetic Hanging Pull-Cord Lamp (Light/Dark Toggle) */}
+      <div className="fixed top-[64px] right-3 sm:right-8 z-50 w-24 h-44 pointer-events-auto">
+        <PullCordLamp
+          size="fill"
+          shade="dome"
+          bulb="clear"
+          finish="aluminium"
+          sound={true}
+          defaultOn={typeof window !== "undefined" ? document.documentElement.classList.contains("light") : false}
+          label="Pull cord to toggle light and dark mode"
+          onChange={(lit) => {
+            document.documentElement.classList.toggle("light", lit);
+            document.documentElement.classList.toggle("dark", !lit);
+            localStorage.setItem("theme", lit ? "light" : "dark");
+          }}
+        />
+      </div>
 
       {/* ═══ SLEEK GLASS NAVBAR ════════════════════════════════ */}
       <nav className="fixed top-0 w-full z-50 py-4 px-6 md:px-12 flex justify-between items-center backdrop-blur-md bg-[#07080a]/40 border-b border-white/5">
