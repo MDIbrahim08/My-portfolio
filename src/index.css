@@ -213,3 +213,34 @@ html.light .bg-white\/5,
 html.light .bg-white\/10 {
   background-color: rgba(15, 23, 42, 0.05) !important;
 }
+
+
+/* ── Light Mode Contrast & Box Alignment Fixes ── */
+html.light .text-white\/85,
+html.light .text-white\/95,
+html.light .text-neutral-100,
+html.light .text-neutral-200,
+html.light .text-neutral-300,
+html.light .text-zinc-200,
+html.light .text-zinc-300 {
+  color: #0f172a !important;
+}
+
+html.light .text-neutral-400,
+html.light .text-zinc-400 {
+  color: #475569 !important;
+}
+
+html.light [class*="bg-\[#0"] {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #0f172a !important;
+}
+
+/* Keep HIRE IBRAHIM dark pill readable in light mode */
+html.light nav button[class*="bg-transparent"] {
+  color: #ffffff !important;
+  background-color: #0f172a !important;
+}
