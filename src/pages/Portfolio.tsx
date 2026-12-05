@@ -14,7 +14,7 @@ import FlipGallery, { FlipImageItem } from "../components/ui/flip-gallery";
 import { LiquidMetalButton } from "../components/ui/liquid-metal-button";
 import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
 import SphereImageGrid, { ImageData as SphereImageData } from "@/components/ui/img-sphere";
 import { playChime, playThunk, playTick } from "@/lib/sfx";
@@ -580,44 +580,51 @@ export default function Portfolio() {
 
             <div className="mb-14 rounded-2xl overflow-hidden border border-white/10">
               <FrostedFolderLookbook
-                title="Case Files"
-                subtitle="AI & Cyber-Defense"
-                line="Bengaluru · 2026"
+                title="Projects"
+                subtitle="AI · Security · Systems"
+                line="Mohammed Ibrahim"
                 footer="Click to open"
-                wordmark="Ibrahim"
-                openLabel="Open project folder"
-                closeLabel="Close project folder"
+                wordmark="Projects"
+                openLabel="Open projects"
+                closeLabel="Close projects"
                 tint="#9ca3af"
                 background="transparent"
                 height="620px"
                 sheets={[
                   {
                     image: "/projects/project-toto.jpg",
-                    code: "Case 01",
+                    code: "01 · Live ↗",
                     title: "Toto (TrustOS)",
-                    detail: "On-Device AI Cyber Guardian",
+                    detail: "Zero-Permission AI Cyber Guardian",
                     href: "https://meet-toto.netlify.app/",
                   },
                   {
                     image: "/projects/project-visara.jpg",
-                    code: "Case 02",
+                    code: "02 · Live ↗",
                     title: "Visara AI",
-                    detail: "Multimodal Visual RAG",
+                    detail: "OCR-Free Multimodal Visual RAG",
                     href: "https://visara-ai.netlify.app/",
                   },
                   {
                     image: "/projects/project-cyzen.jpg",
-                    code: "Case 03",
+                    code: "03 · Live ↗",
                     title: "CYZEN AI",
-                    detail: "98.31% ML Threat Platform",
+                    detail: "98.31% ML Threat Defense",
                     href: "https://cyzenai.netlify.app",
                   },
                   {
                     image: "/projects/project-pulseblr.jpg",
-                    code: "Case 04",
+                    code: "04 · Live ↗",
                     title: "PulseBLR",
-                    detail: "5-Agent Route Strategy",
+                    detail: "5-Agent Urban Route Engine",
                     href: "https://pulseblr.netlify.app",
+                  },
+                  {
+                    image: "/projects/project-moviebuddy.jpg",
+                    code: "05 · Live ↗",
+                    title: "MovieBuddy",
+                    detail: "AI Recommendation Engine",
+                    href: "https://moviebuddy.lovable.app/",
                   },
                 ]}
               />

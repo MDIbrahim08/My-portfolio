@@ -73,7 +73,7 @@ const STACK = [
   { dx: -0.01, r: -0.8 },
   { dx: 0.015, r: 0.6 },
 ]
-const SPREAD_R = [-3, 1.6, -1.4, 2.8]
+const SPREAD_R = [-3, 1.6, -0.6, 1.4, 2.8]
 
 function layoutFor(W: number, H: number, n: number) {
   const compact = W < 700
@@ -268,7 +268,7 @@ export function FrostedFolderLookbook({
   height = "100svh",
   className,
 }: FrostedFolderLookbookProps) {
-  const list = React.useMemo(() => sheets.slice(0, 4), [sheets])
+  const list = React.useMemo(() => sheets.slice(0, 5), [sheets])
   const n = list.length
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const [open, setOpen] = React.useState(defaultOpen)
