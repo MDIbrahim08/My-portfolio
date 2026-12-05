@@ -663,6 +663,18 @@ export default function Portfolio() {
                     detail: "AI Recommendation Engine",
                     href: "https://moviebuddy.lovable.app/",
                   },
+                  {
+                    image: "/iot-workshop/iot-1.jpg",
+                    code: "06 · IoT",
+                    title: "SmartSense IoT",
+                    detail: "Proximity & Expressive Alerts",
+                  },
+                  {
+                    image: "/projects/drone-gcs-photo.jpg",
+                    code: "07 · UAV",
+                    title: "Custom UAV GCS",
+                    detail: "Laptop Telemetry & Flight Control",
+                  },
                 ]}
               />
             </div>
