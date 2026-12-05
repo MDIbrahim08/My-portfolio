@@ -50,6 +50,7 @@ type ContactLink = {
 export default function Portfolio() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [showHeroText, setShowHeroText] = useState(false);
+  const [activeMediaProject, setActiveMediaProject] = useState<"iot" | "drone" | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const projectsSectionRef = useRef<HTMLDivElement>(null);
 
@@ -667,72 +668,19 @@ export default function Portfolio() {
                     image: "/iot-workshop/iot-1.jpg",
                     code: "06 · IoT",
                     title: "SmartSense IoT",
-                    detail: "Proximity & Expressive Alerts",
+                    detail: "Click to view photos ↗",
+                    onSelect: () => setActiveMediaProject("iot"),
                   },
                   {
                     image: "/projects/drone-gcs-photo.jpg",
                     code: "07 · UAV",
                     title: "Custom UAV GCS",
-                    detail: "Laptop Telemetry & Flight Control",
+                    detail: "Click to play video ↗",
+                    onSelect: () => setActiveMediaProject("drone"),
                   },
                 ]}
               />
             </div>
-
-            {/* Hardware & UAV Engineering Milestone */}
-            <motion.div
-              {...fadeUp}
-              className="mt-12 glass-project-card rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center"
-            >
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/10 border border-white/15 text-white/90 uppercase tracking-wider">
-                    HARDWARE MILESTONE
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/5 border border-white/10 text-white/70">
-                    IoT · UAV · Custom GCS
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl font-bold text-white">
-                  Custom UAV Ground Control Station (GCS) &amp; Laptop Telemetry
-                </h3>
-                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                  Engineered a custom Ground Control Station (GCS) and wireless telemetry bridge with a teammate using IoT microcontrollers (Arduino Uno, FlySky FS-iA6B receiver) to establish direct laptop-based flight control and real-time command routing over a quadcopter UAV.
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {["Arduino Uno", "FlySky FS-iA6B", "Custom GCS", "UAV Telemetry", "Embedded C++"].map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-white/5 border border-white/10 text-white/75"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40 aspect-[9/16] sm:aspect-[3/4]">
-                  <video
-                    src="/projects/drone-gcs-demo.mp4"
-                    controls
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="rounded-xl overflow-hidden border border-white/10 bg-black/40 aspect-[3/4]">
-                  <img
-                    src="/projects/drone-gcs-photo.jpg"
-                    alt="Custom UAV GCS hardware bench with Arduino Uno, FlySky receiver, and laptop"
-                    loading="lazy"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-            </motion.div>
           </div>
         </section>
 
@@ -850,21 +798,6 @@ export default function Portfolio() {
                   Led Chanakya University&apos;s NSS chapter from freshman year onward, coordinating student volunteers, civic outreach drives, and community service programs—now integrated under the Sentinels Club.
                 </p>
               </motion.div>
-            </div>
-
-            <div className="mt-12 w-full">
-              <Carousel_003
-                showNavigation
-                images={[
-                  { src: "/iot-workshop/iot-1.jpg", alt: "SmartSense IoT Hardware Prototype" },
-                  { src: "/iot-workshop/iot-2.jpg", alt: "College IoT Workshop Session" },
-                  { src: "/iot-workshop/iot-3.jpg", alt: "Embedded Sensor Calibration" },
-                  { src: "/iot-workshop/iot-4.jpg", alt: "Campus Technical Leadership" },
-                ]}
-                showPagination
-                autoplay
-                loop
-              />
             </div>
           </div>
         </section>

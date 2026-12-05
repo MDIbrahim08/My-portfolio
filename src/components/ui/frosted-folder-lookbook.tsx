@@ -18,6 +18,8 @@ export type FolderSheet = {
   detail?: string
   /** Optional URL to open when clicking the sheet. */
   href?: string
+  /** Optional click handler (e.g. open a media modal). */
+  onSelect?: () => void
 }
 
 export type FrostedFolderLookbookProps = {
@@ -490,27 +492,31 @@ export function FrostedFolderLookbook({
                 sheetRefs.current[i] = el
               }}
               className="ffl-sheet"
-              data-clickable={Boolean(sh.href)}
+              data-clickable={Boolean(sh.href || sh.onSelect)}
               style={{ width: pw, height: L ? L.ph : 0 }}
-              role={sh.href ? "link" : "group"}
-              tabIndex={open && sh.href ? 0 : -1}
+              role={sh.href ? "link" : sh.onSelect ? "button" : "group"}
+              tabIndex={open && (sh.href || sh.onSelect) ? 0 : -1}
               aria-label={(sh.code ? sh.code + ": " : "") + sh.title}
               aria-hidden={!open}
               onClick={(e) => {
                 if (m.current.open) {
                   e.stopPropagation()
-                  if (sh.href) {
+                  if (sh.onSelect) {
+                    playTick()
+                    sh.onSelect()
+                  } else if (sh.href) {
                     playTick()
                     window.open(sh.href, "_blank", "noopener,noreferrer")
                   }
                 }
               }}
               onKeyDown={(e) => {
-                if (m.current.open && sh.href && (e.key === "Enter" || e.key === " ")) {
+                if (m.current.open && (sh.href || sh.onSelect) && (e.key === "Enter" || e.key === " ")) {
                   e.preventDefault()
                   e.stopPropagation()
                   playTick()
-                  window.open(sh.href, "_blank", "noopener,noreferrer")
+                  if (sh.onSelect) sh.onSelect()
+                  else if (sh.href) window.open(sh.href, "_blank", "noopener,noreferrer")
                 }
               }}
             >
