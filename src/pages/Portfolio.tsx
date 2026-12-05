@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { PullCordLamp } from "@/components/ui/pull-cord-lamp";
+import Endless from "@/components/ui/endless";
 import { LiquidGlass, LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
 import SphereImageGrid, { ImageData as SphereImageData } from "@/components/ui/img-sphere";
@@ -750,6 +751,15 @@ export default function Portfolio() {
               </motion.div>
             </div>
           </div>
+        </section>
+
+        {/* ═══ EXTRA AWARDS 3D CORRIDOR ═══════════════════════════ */}
+        <section aria-label="Awards 3D Corridor" className="border-t border-white/5">
+          <Endless
+            images={achievementImages.map((a) => a.url)}
+            title="Awards & Wins"
+            caption="Hackathons · Research · Cyber Defense"
+          />
         </section>
 
         {/* ═══ CONTACT SECTION ══════════════════════════════════ */}
