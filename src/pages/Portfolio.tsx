@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { PullCordLamp } from "@/components/ui/pull-cord-lamp";
+import { Carousel_003 } from "@/components/ui/skiper49";
 import { LiquidGlass, LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
 import SphereImageGrid, { ImageData as SphereImageData } from "@/components/ui/img-sphere";
@@ -180,6 +181,22 @@ export default function Portfolio() {
       link: "https://meet-toto.netlify.app/",
       github: "https://github.com/MDIbrahim08/toto",
       image: "/projects/project-toto.jpg",
+    },
+    {
+      id: "06",
+      title: "SmartSense IoT — Proximity & Expressive Alert System",
+      category: "Embedded Systems & IoT",
+      badge: "Hardware + Telemetry",
+      problem:
+        "Conventional proximity and parking sensors rely on basic buzzer beeps without contextual feedback for multi-purpose spatial monitoring.",
+      approach:
+        "Engineered a versatile embedded IoT sensing module for automated vehicle parking assistance and general-purpose proximity alerting using ultrasonic/IR arrays and an expressive OLED status interface.",
+      whatIBuilt:
+        "Built real-time distance telemetry, multi-threshold alert logic, and expressive emoji-driven visual feedback on embedded hardware during college IoT workshops.",
+      outcome:
+        "Delivered a reusable, low-cost proximity and spatial-alert prototype adaptable across vehicle parking, robotics, and smart-environment monitoring.",
+      techStack: ["Embedded C++", "Arduino", "Ultrasonic Sensors", "OLED UI", "IoT"],
+      image: "/iot-workshop/iot-1.jpg",
     },
   ];
 
@@ -360,7 +377,7 @@ export default function Portfolio() {
             <div className="noise-overlay" />
 
       {/* Aesthetic Hanging Pull-Cord Lamp (Light/Dark Toggle) */}
-      <div className="fixed top-[64px] right-3 sm:right-8 z-50 w-24 h-44 pointer-events-auto">
+      <div className="fixed top-[64px] right-2 sm:right-8 z-50 w-16 h-32 sm:w-24 sm:h-44 pointer-events-auto">
         <PullCordLamp
           size="fill"
           shade="dome"
@@ -699,8 +716,8 @@ export default function Portfolio() {
                     description: item.subtitle,
                   } as SphereImageData;
                 })}
-                containerSize={520}
-                sphereRadius={200}
+                containerSize={typeof window !== 'undefined' ? Math.min(520, window.innerWidth - 32) : 340}
+                sphereRadius={typeof window !== 'undefined' ? Math.min(200, Math.round((window.innerWidth - 32) * 0.38)) : 130}
                 dragSensitivity={0.8}
                 momentumDecay={0.96}
                 maxRotationSpeed={6}
@@ -767,6 +784,20 @@ export default function Portfolio() {
                 </p>
               </motion.div>
             </div>
+
+            <motion.div {...fadeUp} className="mt-12">
+              <Carousel_003
+                images={[
+                  { src: "/iot-workshop/iot-1.jpg", alt: "SmartSense IoT Hardware Prototype" },
+                  { src: "/iot-workshop/iot-2.jpg", alt: "College IoT Workshop Session" },
+                  { src: "/iot-workshop/iot-3.jpg", alt: "Embedded Sensor Calibration" },
+                  { src: "/iot-workshop/iot-4.jpg", alt: "Campus Technical Leadership" },
+                ]}
+                showPagination
+                autoplay
+                loop
+              />
+            </motion.div>
           </div>
         </section>
 
