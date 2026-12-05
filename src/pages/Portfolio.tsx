@@ -15,6 +15,7 @@ import { LiquidMetalButton } from "../components/ui/liquid-metal-button";
 import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
+import { LiquidGlass, LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
 import SphereImageGrid, { ImageData as SphereImageData } from "@/components/ui/img-sphere";
 import { playChime, playThunk, playTick } from "@/lib/sfx";
@@ -359,7 +360,7 @@ export default function Portfolio() {
 
       {/* ═══ SLEEK GLASS NAVBAR ════════════════════════════════ */}
       <nav className="fixed top-0 w-full z-50 py-4 px-6 md:px-12 flex justify-between items-center backdrop-blur-md bg-[#07080a]/40 border-b border-white/5">
-        <div className="clay-glass-pill px-4 py-2 flex items-center gap-3">
+        <LiquidGlass appearance="dark" refraction={12} className="rounded-full px-4 py-2 flex items-center gap-3">
           <div className="w-1.5 h-1.5 rounded-full bg-white/90" />
           <span className="font-display font-black text-xs md:text-sm tracking-tight text-white">
             MOHAMMED IBRAHIM
@@ -367,7 +368,7 @@ export default function Portfolio() {
           <span className="hidden sm:inline-block text-[9px] font-mono uppercase bg-white/10 text-white/80 border border-white/20 px-2.5 py-0.5 rounded-full">
             AI & SECURITY
           </span>
-        </div>
+        </LiquidGlass>
 
         <div className="hidden md:flex clay-glass-pill px-6 py-2.5 gap-8 text-[10px] tracking-[0.25em] font-bold uppercase text-white/70">
           {["Hero Reel", "About", "Projects", "Skills", "Contact"].map((item) => (
@@ -791,17 +792,17 @@ export default function Portfolio() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-white/60">
-                    4th Year · Present
+                    Current Role
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 border border-white/15 text-white/85">
-                    Club Umbrella President
+                    Club President
                   </span>
                 </div>
                 <h3 className="font-display text-xl font-bold text-white">
                   President — Sentinels Club, Chanakya University
                 </h3>
                 <p className="text-xs text-white/65 leading-relaxed">
-                  Serving as President of the overarching Sentinels Club at Chanakya University, overseeing all student-led technical and community wings—including NSS operations—driving campus-wide cybersecurity, engineering, and social-impact initiatives.
+                  Serving as President of the Sentinels Club at Chanakya University, overseeing all student-led technical and community wings—including NSS operations—driving campus-wide cybersecurity, engineering, and social-impact initiatives.
                 </p>
               </motion.div>
 
@@ -811,7 +812,7 @@ export default function Portfolio() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-white/60">
-                    1st Year – 4th Year
+                    4-Year Tenure
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 border border-white/15 text-white/85">
                     NSS Leadership
@@ -821,7 +822,7 @@ export default function Portfolio() {
                   President — National Service Scheme (NSS)
                 </h3>
                 <p className="text-xs text-white/65 leading-relaxed">
-                  Led Chanakya University&apos;s NSS chapter from freshman year onward, coordinating student volunteers, civic outreach drives, and community service programs—now integrated under the Sentinels Club umbrella.
+                  Led Chanakya University&apos;s NSS chapter from freshman year onward, coordinating student volunteers, civic outreach drives, and community service programs—now integrated under the Sentinels Club.
                 </p>
               </motion.div>
             </div>
@@ -846,18 +847,25 @@ export default function Portfolio() {
 
             <motion.div {...fadeUp} className="flex flex-wrap justify-center gap-3 pt-2">
               {contactLinks.map((link) => (
-                <a
+                <LiquidGlassButton
                   key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download={link.download ? "Mohammed_Ibrahim_Resume.pdf" : undefined}
-                  onClick={() => (link.download ? playChime() : playTick())}
-                  className="clay-glass-pill px-6 py-3 inline-flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white/80 hover:text-white hover:border-white/30 transition-[transform,border-color,background-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  asChild
+                  appearance="dark"
+                  size="sm"
+                  interactive
+                  className="px-6 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white/90 hover:text-white"
                 >
-                  {link.icon}
-                  {link.name}
-                </a>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download={link.download ? "Mohammed_Ibrahim_Resume.pdf" : undefined}
+                    onClick={() => (link.download ? playChime() : playTick())}
+                  >
+                    {link.icon}
+                    {link.name}
+                  </a>
+                </LiquidGlassButton>
               ))}
             </motion.div>
 
