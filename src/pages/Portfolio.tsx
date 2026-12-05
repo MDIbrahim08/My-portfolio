@@ -17,6 +17,7 @@ import { TelemetryDock } from "@/components/TelemetryDock";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { PullCordLamp } from "@/components/ui/pull-cord-lamp";
 import { Carousel_003 } from "@/components/ui/skiper49";
+import ImgStack from "@/components/ui/image-stack";
 import { LiquidGlass, LiquidGlassButton } from "@/components/ui/apple-tahoe-liquid-glass-button";
 import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
 import SphereImageGrid, { ImageData as SphereImageData } from "@/components/ui/img-sphere";
@@ -898,7 +899,7 @@ export default function Portfolio() {
               </p>
 
               {activeMediaProject === "drone" ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/50 aspect-[9/16] sm:aspect-[3/4]">
                     <video
                       src="/projects/drone-gcs-demo.mp4"
@@ -910,25 +911,32 @@ export default function Portfolio() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/50 aspect-[3/4]">
-                    <img
-                      src="/projects/drone-gcs-photo.jpg"
-                      alt="Custom UAV GCS hardware bench"
-                      className="w-full h-full object-cover"
+                  <div className="flex flex-col items-center">
+                    <ImgStack
+                      images={[
+                        "/projects/drone-gcs-photo.jpg",
+                        "/iot-workshop/iot-1.jpg",
+                        "/iot-workshop/iot-2.jpg",
+                      ]}
                     />
+                    <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider">
+                      Drag cards to cycle photos
+                    </span>
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-3">
-                  {["iot-1.jpg", "iot-2.jpg", "iot-3.jpg", "iot-4.jpg"].map((img, i) => (
-                    <div key={img} className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 aspect-[4/3]">
-                      <img
-                        src={`/iot-workshop/${img}`}
-                        alt={`SmartSense IoT workshop ${i + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
+                <div className="flex flex-col items-center">
+                  <ImgStack
+                    images={[
+                      "/iot-workshop/iot-1.jpg",
+                      "/iot-workshop/iot-2.jpg",
+                      "/iot-workshop/iot-3.jpg",
+                      "/iot-workshop/iot-4.jpg",
+                    ]}
+                  />
+                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider">
+                    Drag cards to cycle workshop photos
+                  </span>
                 </div>
               )}
             </motion.div>
