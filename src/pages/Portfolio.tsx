@@ -853,6 +853,88 @@ export default function Portfolio() {
         </footer>
 
       </main>
+      {/* Frosted Glass Media Modal for IoT & Drone Projects */}
+      <AnimatePresence>
+        {activeMediaProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveMediaProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-project-card relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#090b10]/85 backdrop-blur-2xl p-6 md:p-8 shadow-2xl text-white space-y-5"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/60 block mb-1">
+                    {activeMediaProject === "drone" ? "07 · HARDWARE & UAV" : "06 · EMBEDDED SYSTEMS & IOT"}
+                  </span>
+                  <h3 className="font-display text-2xl font-bold">
+                    {activeMediaProject === "drone"
+                      ? "Custom UAV Ground Control Station (GCS) & Laptop Telemetry"
+                      : "SmartSense IoT — Proximity & Expressive Alert System"}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveMediaProject(null)}
+                  aria-label="Close modal"
+                  className="rounded-full border border-white/15 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-mono cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                {activeMediaProject === "drone"
+                  ? "Engineered a custom Ground Control Station (GCS) and wireless telemetry bridge with a teammate using IoT microcontrollers (Arduino Uno, FlySky FS-iA6B receiver) to establish direct laptop-based flight control and real-time command routing over a quadcopter UAV."
+                  : "Engineered a versatile embedded IoT sensing module for automated vehicle parking assistance and general-purpose proximity monitoring, featuring real-time distance telemetry and an expressive OLED status-feedback interface."}
+              </p>
+
+              {activeMediaProject === "drone" ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/50 aspect-[9/16] sm:aspect-[3/4]">
+                    <video
+                      src="/projects/drone-gcs-demo.mp4"
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/50 aspect-[3/4]">
+                    <img
+                      src="/projects/drone-gcs-photo.jpg"
+                      alt="Custom UAV GCS hardware bench"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  {["iot-1.jpg", "iot-2.jpg", "iot-3.jpg", "iot-4.jpg"].map((img, i) => (
+                    <div key={img} className="rounded-2xl overflow-hidden border border-white/10 bg-black/40 aspect-[4/3]">
+                      <img
+                        src={`/iot-workshop/${img}`}
+                        alt={`SmartSense IoT workshop ${i + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
