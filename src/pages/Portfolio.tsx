@@ -15,7 +15,8 @@ import { LiquidMetalButton } from "../components/ui/liquid-metal-button";
 import { cn } from "@/lib/utils";
 import { TelemetryDock } from "@/components/TelemetryDock";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { FrostedFolderLookbook, FolderSheet } from "@/components/ui/frosted-folder-lookbook";
+import { FrostedFolderLookbook } from "@/components/ui/frosted-folder-lookbook";
+import SphereImageGrid, { ImageData as SphereImageData } from "@/components/ui/img-sphere";
 import { playChime, playThunk, playTick } from "@/lib/sfx";
 
 /* ─────────────────────────────────────────
@@ -722,23 +723,101 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* ═══ ACHIEVEMENTS SECTION (3D Split FlipGallery) ═══ */}
+        {/* ═══ ACHIEVEMENTS SECTION (3D Interactive Sphere) ═══ */}
         <section id="achievements" className="py-24 px-6 md:px-12 border-t border-white/5 relative overflow-hidden">
           <div className="max-w-[1200px] mx-auto">
-            
-            <motion.div {...fadeUp} className="mb-10 text-center">
+            <motion.div {...fadeUp} className="mb-8 text-center">
               <span className="text-[10px] tracking-[0.18em] font-mono font-bold text-white/60 uppercase mb-2 block">
-                Verified Recognitions & Certificates
+                VERIFIED RECOGNITIONS & CERTIFICATES
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-black text-white">
+              <h2 className="font-display text-4xl sm:text-5xl font-black text-white">
                 ACHIEVEMENTS & AWARDS.
+              </h2>
+              <p className="text-xs font-mono text-white/50 mt-2">
+                Drag to rotate the 3D sphere · Click any badge to inspect
+              </p>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="flex justify-center items-center py-4">
+              <SphereImageGrid
+                images={Array.from({ length: 24 }, (_, idx) => {
+                  const item = achievementImages[idx % achievementImages.length];
+                  return {
+                    id: `ach-${idx}`,
+                    src: item.url,
+                    alt: item.title,
+                    title: item.title,
+                    description: item.subtitle,
+                  } as SphereImageData;
+                })}
+                containerSize={520}
+                sphereRadius={200}
+                dragSensitivity={0.8}
+                momentumDecay={0.96}
+                maxRotationSpeed={6}
+                baseImageScale={0.16}
+                hoverScale={1.3}
+                autoRotate={true}
+                autoRotateSpeed={0.22}
+                className="max-w-full"
+              />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ═══ LEADERSHIP SECTION ═══ */}
+        <section id="leadership" className="py-24 px-6 md:px-12 border-t border-white/5 relative">
+          <div className="max-w-[1200px] mx-auto">
+            <motion.div {...fadeUp} className="mb-12">
+              <span className="text-[10px] tracking-[0.18em] font-mono font-bold text-white/60 uppercase mb-2 block">
+                CAMPUS & COMMUNITY GOVERNANCE
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl font-black text-white">
+                LEADERSHIP.
               </h2>
             </motion.div>
 
-            <motion.div {...fadeUp}>
-              <FlipGallery images={achievementImages} />
-            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <motion.div
+                {...fadeUp}
+                className="glass-project-card rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-white/60">
+                    4th Year · Present
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 border border-white/15 text-white/85">
+                    Club Umbrella President
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold text-white">
+                  President — Sentinels Club, Chanakya University
+                </h3>
+                <p className="text-xs text-white/65 leading-relaxed">
+                  Serving as President of the overarching Sentinels Club at Chanakya University, overseeing all student-led technical and community wings—including NSS operations—driving campus-wide cybersecurity, engineering, and social-impact initiatives.
+                </p>
+              </motion.div>
 
+              <motion.div
+                {...fadeUp}
+                className="glass-project-card rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-white/60">
+                    1st Year – 4th Year
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/10 border border-white/15 text-white/85">
+                    NSS Leadership
+                  </span>
+                </div>
+                <h3 className="font-display text-xl font-bold text-white">
+                  President — National Service Scheme (NSS)
+                </h3>
+                <p className="text-xs text-white/65 leading-relaxed">
+                  Led Chanakya University&apos;s NSS chapter from freshman year onward, coordinating student volunteers, civic outreach drives, and community service programs—now integrated under the Sentinels Club umbrella.
+                </p>
+              </motion.div>
+            </div>
           </div>
         </section>
 
