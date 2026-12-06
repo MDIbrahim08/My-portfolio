@@ -440,7 +440,7 @@ export default function Portfolio() {
         </div>
 
         {/* Premium Animated Text Block in Right Corner */}
-        <div className="absolute top-24 md:top-28 right-4 sm:right-8 md:right-14 lg:right-20 z-20 max-w-[92vw] sm:max-w-md md:max-w-lg pointer-events-none text-right">
+        <div className="absolute bottom-20 left-5 right-24 top-auto md:bottom-auto md:top-28 md:left-auto md:right-14 lg:right-20 z-20 max-w-[92vw] sm:max-w-md md:max-w-lg pointer-events-none md:text-right">
           <AnimatePresence>
             {showHeroText && (
               <motion.div
