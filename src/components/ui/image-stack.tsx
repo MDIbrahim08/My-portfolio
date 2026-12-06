@@ -1,117 +1,60 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, PanInfo } from "framer-motion";
 import { playTick } from "@/lib/sfx";
-
-interface Card {
-  id: number;
-  src: string;
-  zIndex: number;
-}
 
 interface ImgStackProps {
   images: string[];
 }
 
 export default function ImgStack({ images }: ImgStackProps) {
-  const [cards, setCards] = useState<Card[]>(
-    images.map((src, index) => ({
-      id: index,
-      src,
-      zIndex: 50 - index * 10,
-    }))
-  );
-  const [isAnimating, setIsAnimating] = useState<boolean>(false);
-  const dragStartPos = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-  const minDragDistance = 50;
+  const [order, setOrder] = useState<number[]>(images.map((_, i) => i));
 
-  const getCardStyles = (index: number) => {
-    const baseRotation = 2;
-    const rotationIncrement = 3;
-    const offsetIncrement = -10;
-    const verticalOffset = -6;
-
-    return {
-      x: index * offsetIncrement,
-      y: index * verticalOffset,
-      rotate: index === 0 ? 0 : -(baseRotation + index * rotationIncrement),
-      scale: 1,
-      transition: { duration: 0.45 },
-    };
-  };
-
-  const handleDragStart = (_: unknown, info: PanInfo) => {
-    dragStartPos.current = { x: info.point.x, y: info.point.y };
+  const cycleNext = () => {
+    playTick();
+    setOrder((prev) => {
+      const next = [...prev];
+      const first = next.shift()!;
+      next.push(first);
+      return next;
+    });
   };
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
-    const dragDistance = Math.hypot(
-      info.point.x - dragStartPos.current.x,
-      info.point.y - dragStartPos.current.y
-    );
-
-    if (isAnimating || dragDistance < minDragDistance) return;
-
-    playTick();
-    setIsAnimating(true);
-
-    setCards((prevCards) => {
-      const newCards = [...prevCards];
-      const cardToMove = newCards.shift()!;
-      newCards.push(cardToMove);
-      return newCards.map((card, index) => ({
-        ...card,
-        zIndex: 50 - index * 10,
-      }));
-    });
-
-    setTimeout(() => setIsAnimating(false), 300);
+    if (Math.abs(info.offset.x) > 35 || Math.abs(info.offset.y) > 35) {
+      cycleNext();
+    }
   };
 
   return (
-    <div className="relative flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 mx-auto my-2">
-      {cards.map((card: Card, index: number) => {
-        const isTopCard = index === 0;
-        const cardStyles = getCardStyles(index);
-        const canDrag = isTopCard && !isAnimating;
-
+    <div className="relative flex items-center justify-center w-52 h-60 sm:w-64 sm:h-72 mx-auto my-1">
+      {order.map((imgIdx, stackPos) => {
+        const isTop = stackPos === 0;
         return (
           <motion.div
-            key={card.id}
-            className="absolute w-44 sm:w-48 origin-bottom-center overflow-hidden rounded-xl shadow-xl bg-white cursor-grab active:cursor-grabbing border border-gray-100"
-            style={{
-              zIndex: card.zIndex,
-              aspectRatio: "5/7",
+            key={imgIdx}
+            onClick={isTop ? cycleNext : undefined}
+            drag={isTop ? "x" : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.35}
+            onDragEnd={isTop ? handleDragEnd : undefined}
+            animate={{
+              x: stackPos * -8,
+              y: stackPos * -5,
+              rotate: stackPos === 0 ? 0 : -(2 + stackPos * 2.5),
+              scale: 1 - stackPos * 0.03,
             }}
-            animate={cardStyles}
-            drag={canDrag}
-            dragElastic={0.2}
-            dragConstraints={{ left: -150, right: 150, top: -150, bottom: 150 }}
-            dragSnapToOrigin={true}
-            dragTransition={{ bounceStiffness: 600, bounceDamping: 10 }}
-            onDragStart={handleDragStart}
-            onDragEnd={handleDragEnd}
-            whileHover={
-              isTopCard
-                ? {
-                    scale: 1.05,
-                    transition: { duration: 0.2 },
-                  }
-                : {}
-            }
-            whileDrag={{
-              scale: 1.1,
-              rotate: 0,
-              zIndex: 100,
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
-              transition: { duration: 0.1 },
-            }}
+            transition={{ type: "spring", stiffness: 320, damping: 28 }}
+            style={{ zIndex: 50 - stackPos * 10, aspectRatio: "5/7" }}
+            className={`absolute w-40 sm:w-48 overflow-hidden rounded-xl border border-white/20 bg-neutral-900 shadow-lg will-change-transform ${
+              isTop ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"
+            }`}
           >
             <img
-              src={card.src}
-              alt={`Card ${card.id + 1}`}
-              className="w-full h-full object-cover rounded-lg pointer-events-none"
+              src={images[imgIdx]}
+              alt={`Project photo ${imgIdx + 1}`}
+              className="w-full h-full object-cover pointer-events-none select-none"
               draggable={false}
             />
           </motion.div>
@@ -120,4 +63,3 @@ export default function ImgStack({ images }: ImgStackProps) {
     </div>
   );
 }
-

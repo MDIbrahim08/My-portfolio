@@ -862,52 +862,45 @@ export default function Portfolio() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveMediaProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl"
+              className="w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-3xl border border-white/15 bg-[#0b0e14]/90 backdrop-blur-2xl p-4 sm:p-6 text-white shadow-2xl space-y-3 sm:space-y-4"
             >
-              <LiquidGlass
-                appearance="dark"
-                material="regular"
-                refraction={24}
-                bezel={24}
-                className="relative w-full rounded-3xl p-5 md:p-6 text-white space-y-4"
-              >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/60 block mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/60 block mb-0.5">
                     {activeMediaProject === "drone" ? "07 · HARDWARE & UAV" : "06 · EMBEDDED SYSTEMS & IOT"}
                   </span>
-                  <h3 className="font-display text-2xl font-bold">
+                  <h3 className="font-display text-lg sm:text-2xl font-bold leading-tight">
                     {activeMediaProject === "drone"
-                      ? "Custom UAV Ground Control Station (GCS) & Laptop Telemetry"
-                      : "SmartSense IoT — Proximity & Expressive Alert System"}
+                      ? "Custom UAV Ground Control Station (GCS)"
+                      : "SmartSense IoT — Proximity & Alert System"}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveMediaProject(null)}
                   aria-label="Close modal"
-                  className="rounded-full border border-white/15 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-mono cursor-pointer"
+                  className="rounded-full border border-white/15 bg-white/10 hover:bg-white/20 px-3 py-1 text-xs font-mono cursor-pointer shrink-0"
                 >
                   ✕
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+              <p className="text-xs text-white/75 leading-relaxed">
                 {activeMediaProject === "drone"
-                  ? "Engineered a custom Ground Control Station (GCS) and wireless telemetry bridge with a teammate using IoT microcontrollers (Arduino Uno, FlySky FS-iA6B receiver) to establish direct laptop-based flight control and real-time command routing over a quadcopter UAV."
+                  ? "Engineered a custom Ground Control Station (GCS) and wireless telemetry bridge with a teammate using IoT microcontrollers (Arduino Uno, FlySky FS-iA6B receiver) to establish direct laptop-based flight control over a quadcopter UAV."
                   : "Engineered a versatile embedded IoT sensing module for automated vehicle parking assistance and general-purpose proximity monitoring, featuring real-time distance telemetry and an expressive OLED status-feedback interface."}
               </p>
 
               {activeMediaProject === "drone" ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/50 aspect-[9/16] sm:aspect-[3/4]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                  <div className="rounded-2xl overflow-hidden border border-white/15 bg-black/50 h-[220px] sm:h-[280px]">
                     <video
                       src="/projects/drone-gcs-demo.mp4"
                       controls
@@ -918,17 +911,12 @@ export default function Portfolio() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="flex flex-col items-center">
-                    <ImgStack
-                      images={[
-                        "/projects/drone-gcs-photo.jpg",
-                        "/iot-workshop/iot-1.jpg",
-                        "/iot-workshop/iot-2.jpg",
-                      ]}
+                  <div className="rounded-2xl overflow-hidden border border-white/15 bg-black/50 h-[220px] sm:h-[280px]">
+                    <img
+                      src="/projects/drone-gcs-photo.jpg"
+                      alt="Custom UAV GCS hardware bench"
+                      className="w-full h-full object-cover"
                     />
-                    <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider">
-                      Drag cards to cycle photos
-                    </span>
                   </div>
                 </div>
               ) : (
@@ -942,11 +930,10 @@ export default function Portfolio() {
                     ]}
                   />
                   <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider">
-                    Drag cards to cycle workshop photos
+                    Tap or swipe card to cycle photos
                   </span>
                 </div>
               )}
-              </LiquidGlass>
             </motion.div>
           </motion.div>
         )}
