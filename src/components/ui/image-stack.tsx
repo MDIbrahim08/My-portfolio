@@ -70,7 +70,7 @@ export default function ImgStack({ images }: ImgStackProps) {
   };
 
   return (
-    <div className="relative flex items-center justify-center w-72 h-80 sm:w-80 sm:h-96 mx-auto my-4">
+    <div className="relative flex items-center justify-center w-56 h-64 sm:w-64 sm:h-72 mx-auto my-2">
       {cards.map((card: Card, index: number) => {
         const isTopCard = index === 0;
         const cardStyles = getCardStyles(index);
@@ -79,7 +79,7 @@ export default function ImgStack({ images }: ImgStackProps) {
         return (
           <motion.div
             key={card.id}
-            className="absolute w-56 sm:w-64 origin-bottom-center overflow-hidden rounded-xl shadow-xl bg-white cursor-grab active:cursor-grabbing border border-gray-100"
+            className="absolute w-44 sm:w-48 origin-bottom-center overflow-hidden rounded-xl shadow-xl bg-white cursor-grab active:cursor-grabbing border border-gray-100"
             style={{
               zIndex: card.zIndex,
               aspectRatio: "5/7",

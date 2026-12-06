@@ -869,8 +869,15 @@ export default function Portfolio() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-project-card relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#090b10]/85 backdrop-blur-2xl p-6 md:p-8 shadow-2xl text-white space-y-5"
+              className="w-full max-w-2xl"
             >
+              <LiquidGlass
+                appearance="dark"
+                material="regular"
+                refraction={24}
+                bezel={24}
+                className="relative w-full rounded-3xl p-5 md:p-6 text-white space-y-4"
+              >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white/60 block mb-1">
@@ -939,6 +946,7 @@ export default function Portfolio() {
                   </span>
                 </div>
               )}
+              </LiquidGlass>
             </motion.div>
           </motion.div>
         )}
