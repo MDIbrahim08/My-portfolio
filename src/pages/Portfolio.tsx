@@ -435,7 +435,7 @@ export default function Portfolio() {
             autoPlay
             playsInline
             preload="auto"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover brightness-[1.06] contrast-[1.05] saturate-[1.08]"
           />
         </div>
 
