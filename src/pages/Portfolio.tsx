@@ -206,7 +206,7 @@ export default function Portfolio() {
       skills: [
         "Multi-Agent LLM Pipelines",
         "LLaMA 3.3 70B & Groq API",
-        "LightGBM Classification (98.31%)",
+        "Automated Threat Analysis (Python)",
         "Self-Verifying AI Agents",
         "Python & Applied Data Science",
       ]
@@ -531,12 +531,12 @@ export default function Portfolio() {
             {/* Academic & Skill Badges */}
             <motion.div {...fadeUp} className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto pt-2">
               <span className="clay-badge px-3.5 py-1.5 text-[10px] font-mono font-bold text-white">
-                BCA Honours · Data Science Major
+                BCA (Honours) · Minor in Cybersecurity · Chanakya University
               </span>
               <span className="clay-badge px-3.5 py-1.5 text-[10px] font-mono font-bold text-zinc-300">
                 Cybersecurity Minor · Chanakya University
               </span>
-              {["Multi-Agent AI", "Threat Operations", "LightGBM ML", "SOC Triage", "IAM Security"].map((item) => (
+              {["AI Security Engineering", "OWASP LLM Top 10", "Multi-Agent AI & RAG", "Security Automation (Python)", "AppSec & API Security", "Full-Stack GenAI"].map((item) => (
                 <span key={item} className="clay-badge px-3 py-1.5 text-[9px] font-mono text-white/70">
                   {item}
                 </span>

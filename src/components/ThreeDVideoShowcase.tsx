@@ -21,7 +21,7 @@ const DEFAULT_FRAMES: VideoFrame[] = [
     category: "AI & Cybersecurity Platform",
     description: "Multi-model threat triage platform with 98.31% phishing detection accuracy and sub-second crisis response recommendations.",
     fallbackImage: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
-    tags: ["LLaMA 3.3 70B", "LightGBM", "Groq", "Supabase"],
+    tags: ["LLaMA 3.3 70B", "Python", "Groq", "Supabase"],
     link: "https://cyzenai.netlify.app"
   },
   {
