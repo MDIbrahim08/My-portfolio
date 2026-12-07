@@ -115,22 +115,6 @@ export default function Portfolio() {
     },
     {
       id: "02",
-      title: "Security Header & Web Posture Inspector",
-      category: "Application Security (AppSec)",
-      badge: "OWASP AppSec Scanner",
-      problem:
-        "Web applications frequently ship with misconfigured HTTP security headers, leaving APIs and frontends exposed to XSS, clickjacking, and downgrade attacks.",
-      approach:
-        "Constructed an automated Application Security (AppSec) scanner auditing HTTP response headers and web posture against OWASP baselines.",
-      whatIBuilt:
-        "Designed security header scoring logic, CSP directive parsing, HSTS validation, and developer-friendly remediation reports.",
-      outcome:
-        "Enables engineers to rapidly audit web posture weaknesses and enforce production browser security controls.",
-      techStack: ["Python", "AppSec", "OWASP", "REST API", "React"],
-      image: "/projects/project-security-header.jpg",
-    },
-    {
-      id: "03",
       title: "NIVORA — Privacy-First AI Wellness Companion",
       category: "Full-Stack GenAI SaaS",
       badge: "Privacy-First AI",
@@ -147,7 +131,7 @@ export default function Portfolio() {
       image: "/projects/project-visara.jpg",
     },
     {
-      id: "04",
+      id: "03",
       title: "PulseBLR — Real-Time AI Route Strategy Planner",
       category: "AI Product Architecture",
       badge: "5-Agent LLM Pipeline",
@@ -582,42 +566,36 @@ export default function Portfolio() {
                     href: "https://cyzenai.netlify.app",
                   },
                   {
-                    image: "/projects/project-security-header.jpg",
-                    code: "02 · AppSec",
-                    title: "Web Posture Inspector",
-                    detail: "OWASP HTTP Header Auditing",
-                  },
-                  {
                     image: "/projects/project-visara.jpg",
-                    code: "03 · GitHub ↗",
+                    code: "02 · GitHub ↗",
                     title: "NIVORA",
                     detail: "Privacy-First AI Wellness SaaS",
                     href: "https://github.com/MDIbrahim08/Nivora",
                   },
                   {
                     image: "/projects/project-pulseblr.jpg",
-                    code: "04 · Live ↗",
+                    code: "03 · Live ↗",
                     title: "PulseBLR",
                     detail: "5-Agent Urban Route Engine",
                     href: "https://pulseblr.netlify.app",
                   },
                   {
                     image: "/projects/project-toto.jpg",
-                    code: "05 · Live ↗",
+                    code: "04 · Live ↗",
                     title: "Toto (TrustOS)",
                     detail: "Zero-Permission AI Cyber Guardian",
                     href: "https://meet-toto.netlify.app/",
                   },
                   {
                     image: "/iot-workshop/iot-1.jpg",
-                    code: "06 · IoT",
+                    code: "05 · IoT",
                     title: "SmartSense IoT",
                     detail: "Click to view photos ↗",
                     onSelect: () => setActiveMediaProject("iot"),
                   },
                   {
                     image: "/projects/drone-gcs-photo.jpg",
-                    code: "07 · UAV",
+                    code: "06 · UAV",
                     title: "Custom UAV GCS",
                     detail: "Click to play video ↗",
                     onSelect: () => setActiveMediaProject("drone"),
