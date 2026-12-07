@@ -792,7 +792,7 @@ export default function Portfolio() {
         {/* ═══ FOOTER ═══════════════════════════════════════════ */}
         <footer className="py-8 px-6 border-t border-white/5 text-center bg-[#050608]">
           <p className="text-[9px] font-mono tracking-widest text-white/30 uppercase">
-            © 2026 MOHAMMED IBRAHIM · AI PRODUCT & AI SECURITY ENGINEER · BENGALURU, INDIA
+            © 2026 MOHAMMED IBRAHIM · ALL RIGHTS RESERVED · VERIFIED PORTFOLIO OWNER · BENGALURU, INDIA
           </p>
         </footer>
 
