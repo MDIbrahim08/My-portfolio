@@ -98,150 +98,101 @@ export default function Portfolio() {
   const projects: Project[] = [
     {
       id: "01",
-      title: "CYZEN AI — Cybersecurity & Threat Platform",
-      category: "AI & Security Systems",
-      badge: "98.31% Accuracy ML Model",
+      title: "CYZEN AI — AI Security & Threat Automation Platform",
+      category: "AI Security & Automation",
+      badge: "Multi-Agent Security",
       problem:
-        "Everyday internet users and organization endpoints lack immediate, automated threat detection tools and real-time incident crisis response protocols.",
+        "Teams and endpoints lack automated, developer-friendly security workflows that combine rapid threat analysis with actionable remediation.",
       approach:
-        "Engineered a unified 6-in-1 cybersecurity awareness platform combining specialized LightGBM machine learning models with high-throughput LLaMA 3.3 70B (via Groq) and multi-layered breached record indexing.",
+        "Engineered a unified AI security automation platform combining Python-driven threat analysis, multi-agent security workflows, and high-throughput LLM orchestration (LLaMA 3.3 via Groq).",
       whatIBuilt:
-        "Built 6 integrated security tools: Phishing Detector (ML model trained on 164,972 real emails), Password Analyzer, Emergency Response Kit, 24/7 CYZEN Intelligence Advisor, Security Posture Analyzer, and Community Education Hub.",
+        "Built 6 integrated security automation modules: Automated Phishing Analyzer, Password Posture Auditor, Incident Response Playbook Generator, 24/7 AI Security Advisor, Web Posture Analyzer, and Security Education Hub.",
       outcome:
-        "Deployed a live, production-grade cybersecurity platform serving high-precision threat classification and sub-second crisis mitigation recommendations.",
-      techStack: ["React", "LightGBM", "LLaMA 3.3 70B", "Groq", "Supabase", "Python"],
+        "Shipped a production AI security platform delivering automated threat classification and sub-second remediation guidance.",
+      techStack: ["Python", "LLaMA 3.3", "Groq", "FastAPI", "React", "Supabase"],
       link: "https://cyzenai.netlify.app",
       image: "/projects/project-cyzen.jpg",
     },
     {
       id: "02",
+      title: "Security Header & Web Posture Inspector",
+      category: "Application Security (AppSec)",
+      badge: "OWASP AppSec Scanner",
+      problem:
+        "Web applications frequently ship with misconfigured HTTP security headers, leaving APIs and frontends exposed to XSS, clickjacking, and downgrade attacks.",
+      approach:
+        "Constructed an automated Application Security (AppSec) scanner auditing HTTP response headers and web posture against OWASP baselines.",
+      whatIBuilt:
+        "Designed security header scoring logic, CSP directive parsing, HSTS validation, and developer-friendly remediation reports.",
+      outcome:
+        "Enables engineers to rapidly audit web posture weaknesses and enforce production browser security controls.",
+      techStack: ["Python", "AppSec", "OWASP", "REST API", "React"],
+      image: "/projects/project-security-header.jpg",
+    },
+    {
+      id: "03",
+      title: "NIVORA — Privacy-First AI Wellness Companion",
+      category: "Full-Stack GenAI SaaS",
+      badge: "Privacy-First AI",
+      problem:
+        "Personal wellness tools often compromise user privacy or produce unstructured, unreliable LLM outputs.",
+      approach:
+        "Built an end-to-end AI SaaS product with Python, FastAPI, Next.js, and LLMs structured around a log, understand, personalize, act, review, and learn workflow with strict privacy-first data handling.",
+      whatIBuilt:
+        "Engineered structured LLM output validation, privacy-preserving data pipelines, personalized action loops, and a responsive full-stack interface.",
+      outcome:
+        "Shipped a complete privacy-first GenAI product with deterministic schema validation and personalized user workflows.",
+      techStack: ["Python", "FastAPI", "Next.js", "LLMs", "Structured Outputs"],
+      github: "https://github.com/MDIbrahim08/Nivora",
+      image: "/projects/project-visara.jpg",
+    },
+    {
+      id: "04",
       title: "PulseBLR — Real-Time AI Route Strategy Planner",
-      category: "Multi-Agent LLM Orchestration",
+      category: "AI Product Architecture",
       badge: "5-Agent LLM Pipeline",
       problem:
         "Standard navigation apps fail to synthesize dynamic, multi-modal routing strategies for complex urban traffic like Bangalore.",
       approach:
-        "Architected a 5-agent LLM pipeline processing real-time city signals to generate a single, self-validated route strategy.",
+        "Architected a 5-agent LLM orchestration pipeline processing real-time city signals to generate a single, self-validated route strategy.",
       whatIBuilt:
-        "Engineered dynamic multi-modal route strategy optimization, a multi-lingual voice-to-intent pipeline, and real-time aggregated cab fare comparisons.",
+        "Engineered real-time API orchestration, a multi-lingual voice-to-intent pipeline, and aggregated transit fare comparisons.",
       outcome:
-        "Launched an autonomous multi-agent urban mobility engine that delivers self-validating route strategies and voice interaction.",
+        "Launched a production full-stack AI product delivering self-validating route strategies and voice interaction.",
       techStack: ["React", "TypeScript", "LLM Orchestration", "Python", "Node.js"],
       link: "https://pulseblr.netlify.app",
       image: "/projects/project-pulseblr.jpg",
-    },
-    {
-      id: "03",
-      title: "MovieBuddy — Intelligent AI Recommendation Engine",
-      category: "Machine Learning & Data Science",
-      badge: "Personalized Content Indexing",
-      problem:
-        "High-volume media databases create decision fatigue without context-aware metadata filtering.",
-      approach:
-        "Applied content-filtering algorithms and natural language metadata indexing for personalized media recommendations.",
-      whatIBuilt:
-        "Developed data processing pipelines, user preference ranking logic, similarity algorithms, and an interactive frontend.",
-      outcome:
-        "Demonstrated applied data science and machine learning deployment in a live web application.",
-      techStack: ["React", "Python", "Machine Learning", "Data Analytics"],
-      link: "https://moviebuddy.lovable.app/",
-      github: "https://github.com/MDIbrahim08/MovieBuddy",
-      image: "/projects/project-moviebuddy.jpg",
-    },
-    {
-      id: "04",
-      title: "Visara — Multimodal Visual RAG Engine",
-      category: "Multimodal Deep Learning",
-      badge: "CLIP + Nemotron 3.5 VL",
-      problem:
-        "Traditional text-only OCR RAG pipelines lose spatial topology, arrow directions, and visual context on engineering schematics, circuit diagrams, and illustrated manuals.",
-      approach:
-        "Replaced OCR chunking with an end-to-end Multimodal Visual RAG pipeline encoding PDF pages at 150 DPI into 512-D CLIP (ViT-B/32) vectors indexed in ChromaDB and reasoned over by Nvidia Nemotron 3.5 VL with Gemma-4 failover.",
-      whatIBuilt:
-        "Built a 3-stage hybrid MMR retriever with strict page enforcement, visual landmark filmstrip, cross-page comparator, asyncio concurrency guard, and Fernet-encrypted secret management.",
-      outcome:
-        "Delivers grounded diagram and schematic reasoning with clickable page-level visual citations and zero OCR loss.",
-      techStack: ["Python", "CLIP ViT-B/32", "ChromaDB", "Nemotron 3.5 VL", "FastAPI"],
-      link: "https://visara-ai.netlify.app/",
-      github: "https://github.com/MDIbrahim08/VISARA-AI",
-      image: "/projects/project-visara.jpg",
-    },
-    {
-      id: "05",
-      title: "Toto (TrustOS) — On-Device AI Cyber Guardian",
-      category: "AI Security & Enclave Kernel",
-      badge: "CaMeL Dual-Agent IFC",
-      problem:
-        "Smartphone users face psychological panic scams, fraudulent upi://pay links, OTP harvesting, and indirect prompt injection without wanting invasive bank or cloud email permissions.",
-      approach:
-        "Implemented the CaMeL Dual-Agent Security Kernel with Dorothy Denning's Information Flow Control (IFC) lattice and a hardware Secure Enclave simulation.",
-      whatIBuilt:
-        "Engineered strict Q-LLM / P-LLM agent isolation, SHA-256 HMAC tamper-evident audit chains, AES-256-GCM encrypted vaulting, 10s cognitive cool-down, and a unified FastAPI + Kotlin Android gateway.",
-      outcome:
-        "Protects users passively against real-time social engineering and prompt injection with zero bank or email API access.",
-      techStack: ["Python", "FastAPI", "CaMeL IFC", "AES-256-GCM", "Kotlin"],
-      link: "https://meet-toto.netlify.app/",
-      github: "https://github.com/MDIbrahim08/toto",
-      image: "/projects/project-toto.jpg",
-    },
-    {
-      id: "06",
-      title: "SmartSense IoT — Proximity & Expressive Alert System",
-      category: "Embedded Systems & IoT",
-      badge: "Hardware + Telemetry",
-      problem:
-        "Conventional proximity and parking sensors rely on basic buzzer beeps without contextual feedback for multi-purpose spatial monitoring.",
-      approach:
-        "Engineered a versatile embedded IoT sensing module for automated vehicle parking assistance and general-purpose proximity alerting using ultrasonic/IR arrays and an expressive OLED status interface.",
-      whatIBuilt:
-        "Built real-time distance telemetry, multi-threshold alert logic, and expressive emoji-driven visual feedback on embedded hardware during college IoT workshops.",
-      outcome:
-        "Delivered a reusable, low-cost proximity and spatial-alert prototype adaptable across vehicle parking, robotics, and smart-environment monitoring.",
-      techStack: ["Embedded C++", "Arduino", "Ultrasonic Sensors", "OLED UI", "IoT"],
-      image: "/iot-workshop/iot-1.jpg",
     },
   ];
 
   const skillGroups = [
     {
-      title: "AI & Multi-Agent Engineering",
-      color: "border-amber-500/30 bg-amber-500/5",
-      Icon: Brain,
-      items: [
-        "Multi-Agent Orchestration",
-        "LLaMA 3.3 70B & Groq API",
-        "LightGBM & ML Models",
-        "AI System Architecture",
-        "Python & Data Science",
-        "Prompt Engineering",
-        "Self-Verifying Outputs",
+      title: "AI & PRODUCT ENGINEERING",
+      skills: [
+        "Multi-Agent Systems & LLM Orchestration",
+        "RAG Pipelines & Structured Outputs",
+        "Python, FastAPI & Node.js",
+        "Next.js, React & Full-Stack SaaS",
+        "LLM APIs (Groq, LLaMA 3.3, OpenRouter)",
       ],
     },
     {
-      title: "Cybersecurity & SOC Operations",
-      color: "border-teal-500/30 bg-teal-500/5",
-      Icon: Shield,
-      items: [
-        "Threat Triage & Investigation",
-        "SOC Log Monitoring",
-        "IAM & Access Governance",
-        "Phishing Email Detection",
-        "Web Posture (CSP / HSTS)",
-        "Burp Suite & Nmap",
-        "OWASP Hardening Rules",
+      title: "AI SECURITY & APPSEC",
+      skills: [
+        "OWASP LLM Top 10 & MITRE ATLAS",
+        "Prompt Injection Defense & Guardrails",
+        "Application Security (AppSec) & API Security",
+        "Python Security Automation & Scanning",
+        "Threat Modeling & IAM Fundamentals",
       ],
     },
     {
-      title: "Full-Stack & Cloud Systems",
-      color: "border-purple-500/30 bg-purple-500/5",
-      Icon: Code2,
-      items: [
-        "React & TypeScript",
-        "Tailwind CSS & Clay UI",
-        "Node.js & REST APIs",
-        "Supabase & PostgreSQL",
-        "Git & Deployment Workflows",
-        "Netlify & Production Hosting",
+      title: "CLOUD, SYSTEMS & DELIVERY",
+      skills: [
+        "REST APIs & Secure Authentication",
+        "Git, GitHub Actions & CI/CD",
+        "Cloud Deployment (Vercel, Linux, Docker)",
+        "Client Product Delivery (S&i Digital Studio)",
       ],
     },
   ];
@@ -401,10 +352,7 @@ export default function Portfolio() {
         <LiquidGlass appearance="dark" refraction={12} className="rounded-full px-4 py-2 flex items-center gap-3">
           <div className="w-1.5 h-1.5 rounded-full bg-white/90" />
           <span className="font-display font-black text-xs md:text-sm tracking-tight text-white">
-            MOHAMMED IBRAHIM
-          </span>
-          <span className="hidden sm:inline-block text-[9px] font-mono uppercase bg-white/10 text-white/80 border border-white/20 px-2.5 py-0.5 rounded-full">
-            AI & SECURITY
+            MOHAMMED IBRAHIM · AI & SECURITY
           </span>
         </LiquidGlass>
 
@@ -577,9 +525,7 @@ export default function Portfolio() {
                 direction="top"
                 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-white justify-center"
               />
-              <p className="text-xs sm:text-sm text-white/70 font-light leading-relaxed mt-3">
-                AI Product Engineer & Security Specialist building production platforms that combine machine learning classification with multi-agent orchestration.
-              </p>
+              <p className="text-xs sm:text-sm text-white/70 font-light leading-relaxed mt-3">AI Product Engineer &amp; AI Security Engineer shipping production GenAI applications and automated security tooling. I combine full-stack AI engineering (Python, FastAPI, Next.js, RAG, multi-agent systems) with practical LLM defense and application security—building systems that are genuinely useful and hard to break. Alongside building products like NIVORA and CYZEN AI, I run S&amp;i Digital Studio, delivering production web systems for real business clients.</p>
             </motion.div>
 
             {/* Academic & Skill Badges */}
@@ -608,9 +554,7 @@ export default function Portfolio() {
                 <span className="text-[10px] tracking-[0.18em] font-mono font-bold text-white/60 uppercase mb-2 block">
                   SELECTED WORK
                 </span>
-                <h2 className="font-display text-4xl sm:text-5xl font-black text-white">
-                  PROJECTS HUB.
-                </h2>
+                <h2 className="font-display text-4xl sm:text-5xl font-black text-white">Building Intelligent, Secure AI Products.</h2>
               </div>
               <p className="text-xs font-mono text-white/50 max-w-sm">
                 Production AI, multi-agent systems, and cyber-defense tools built end-to-end.
@@ -629,27 +573,26 @@ export default function Portfolio() {
                 tint="#9ca3af"
                 background="transparent"
                 height="620px"
-                sheets={[
+                                sheets={[
                   {
-                    image: "/projects/project-toto.jpg",
+                    image: "/projects/project-cyzen.jpg",
                     code: "01 · Live ↗",
-                    title: "Toto (TrustOS)",
-                    detail: "Zero-Permission AI Cyber Guardian",
-                    href: "https://meet-toto.netlify.app/",
+                    title: "CYZEN AI",
+                    detail: "AI Security & Threat Automation",
+                    href: "https://cyzenai.netlify.app",
+                  },
+                  {
+                    image: "/projects/project-security-header.jpg",
+                    code: "02 · AppSec",
+                    title: "Web Posture Inspector",
+                    detail: "OWASP HTTP Header Auditing",
                   },
                   {
                     image: "/projects/project-visara.jpg",
-                    code: "02 · Live ↗",
-                    title: "Visara AI",
-                    detail: "OCR-Free Multimodal Visual RAG",
-                    href: "https://visara-ai.netlify.app/",
-                  },
-                  {
-                    image: "/projects/project-cyzen.jpg",
-                    code: "03 · Live ↗",
-                    title: "CYZEN AI",
-                    detail: "98.31% ML Threat Defense",
-                    href: "https://cyzenai.netlify.app",
+                    code: "03 · GitHub ↗",
+                    title: "NIVORA",
+                    detail: "Privacy-First AI Wellness SaaS",
+                    href: "https://github.com/MDIbrahim08/Nivora",
                   },
                   {
                     image: "/projects/project-pulseblr.jpg",
@@ -659,11 +602,11 @@ export default function Portfolio() {
                     href: "https://pulseblr.netlify.app",
                   },
                   {
-                    image: "/projects/project-moviebuddy.jpg",
+                    image: "/projects/project-toto.jpg",
                     code: "05 · Live ↗",
-                    title: "MovieBuddy",
-                    detail: "AI Recommendation Engine",
-                    href: "https://moviebuddy.lovable.app/",
+                    title: "Toto (TrustOS)",
+                    detail: "Zero-Permission AI Cyber Guardian",
+                    href: "https://meet-toto.netlify.app/",
                   },
                   {
                     image: "/iot-workshop/iot-1.jpg",
@@ -815,7 +758,7 @@ export default function Portfolio() {
                 LET'S CONNECT.
               </h2>
               <p className="max-w-md mx-auto text-xs sm:text-sm text-white/50 font-light leading-relaxed">
-                Passionate about engineering AI-powered cybersecurity tools and autonomous threat-defense systems. Open to AI Product Engineering and AI-in-Cybersecurity roles.
+                Building AI-powered security tooling and production GenAI products. Open to AI Security Engineering, AppSec, and AI Product Engineering internships.
               </p>
             </motion.div>
 
@@ -849,7 +792,7 @@ export default function Portfolio() {
         {/* ═══ FOOTER ═══════════════════════════════════════════ */}
         <footer className="py-8 px-6 border-t border-white/5 text-center bg-[#050608]">
           <p className="text-[9px] font-mono tracking-widest text-white/30 uppercase">
-            © 2026 MOHAMMED IBRAHIM · AI PRODUCT & SECURITY ENGINEER · STAGE HERO REEL + CLAYMORPHISM
+            © 2026 MOHAMMED IBRAHIM · AI PRODUCT & AI SECURITY ENGINEER · BENGALURU, INDIA
           </p>
         </footer>
 
